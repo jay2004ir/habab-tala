@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حباب طلا و دلار</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Tahoma, 'Vazirmatn', sans-serif;
+  background: #FDF6E3;
+  color: #1A1208;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+header {
+  background: linear-gradient(135deg, #1A1208, #3D2B0A);
+  padding: 22px 16px 18px;
+  text-align: center;
+}
+header h1 { font-size: 1.2rem; color: #F0C060; font-weight: bold; }
+header p { font-size: 0.75rem; color: #B8A07A; margin-top: 5px; }
+
+main { padding: 14px; max-width: 460px; margin: 0 auto; }
+
+.sec-title {
+  font-size: 0.68rem;
+  color: #8A7B60;
+  letter-spacing: 1px;
+  margin: 18px 0 7px;
+  font-weight: 600;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #E8DCC8;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px rgba(200,150,62,0.07);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #E8DCC8;
+}
+.row:last-child { border-bottom: none; }
+.row label { font-size: 0.82rem; color: #6B5C40; }
+
+.row input {
+  width: 145px;
+  border: 1.5px solid #E8DCC8;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  direction: ltr;
+  background: #FDF6E3;
+  color: #1A1208;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.row input:focus { border-color: #C8963E; }
+
+.bubble {
+  border-radius: 16px;
+  padding: 17px 15px;
+  margin-bottom: 10px;
+}
+.bubble.pos { background: linear-gradient(135deg,#FFF0ED,#FFE4DF); border: 1.5px solid #F5C0B8; }
+.bubble.neg { background: linear-gradient(135deg,#EDF7F1,#D8F0E4); border: 1.5px solid #A8DCBE; }
+.bubble.neu { background: linear-gradient(135deg,#F5F0E8,#EDE5D4); border: 1.5px solid #E8DCC8; }
+
+.bubble-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.bubble-lbl { font-size: 0.77rem; color: #8A7B60; margin-bottom: 4px; }
+.bubble-num { font-size: 1.45rem; font-weight: 700; direction: ltr; }
+.bubble-num.pos { color: #C0392B; }
+.bubble-num.neg { color: #2D7A4F; }
+.bubble-num.neu { color: #5A4A30; }
+
+.badge {
+  font-size: 0.72rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 20px;
+  white-space: nowrap;
+}
+.badge.pos { background: #F5C0B8; color: #C0392B; }
+.badge.neg { background: #A8DCBE; color: #2D7A4F; }
+.badge.neu { background: #E8DCC8; color: #8A7B60; }
+
+.bubble-desc { font-size: 0.77rem; color: #8A7B60; margin-top: 8px; line-height: 1.6; }
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #E8DCC8;
+}
+.result-row:last-child { border-bottom: none; }
+.result-lbl { font-size: 0.8rem; color: #8A7B60; }
+.result-val { font-size: 0.9rem; font-weight: 700; direction: ltr; color: #1A1208; }
+
+.hint { font-size: 0.7rem; color: #B8A07A; text-align: center; margin-top: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🪙 حباب طلا و دلار</h1>
+  <p>قیمت‌ها را وارد کنید — حباب خودکار محاسبه می‌شود</p>
+</header>
+
+<main>
+  <div class="sec-title">قیمت‌های ورودی</div>
+  <div class="card">
+    <div class="row"><label>انس جهانی طلا (دلار)</label><input type="number" id="ons" value="3350" oninput="calc()"></div>
+    <div class="row"><label>دلار آزاد (تومان)</label><input type="number" id="dollar" value="105000" oninput="calc()"></div>
+    <div class="row"><label>دلار نیما (تومان)</label><input type="number" id="nima" value="75000" oninput="calc()"></div>
+    <div class="row"><label>سکه بهار آزادی (تومان)</label><input type="number" id="sekke" value="62000000" oninput="calc()"></div>
+    <div class="row"><label>اجرت ساخت (تومان)</label><input type="number" id="ojrat" value="800000" oninput="calc()"></div>
+    <div class="row"><label>مالیات (تومان)</label><input type="number" id="tax" value="500000" oninput="calc()"></div>
+  </div>
+
+  <div class="sec-title">حباب سکه طلا</div>
+  <div class="bubble neu" id="card-sekke">
+    <div class="bubble-top">
+      <div>
+        <div class="bubble-lbl">حباب سکه بهار آزادی</div>
+        <div class="bubble-num neu" id="num-sekke">—</div>
+      </div>
+      <span class="badge neu" id="badge-sekke">—</span>
+    </div>
+    <div class="bubble-desc" id="desc-sekke">پس از وارد کردن قیمت‌ها محاسبه می‌شود</div>
+  </div>
+
+  <div class="sec-title">حباب دلار</div>
+  <div class="bubble neu" id="card-dollar">
+    <div class="bubble-top">
+      <div>
+        <div class="bubble-lbl">فاصله دلار آزاد از نیما</div>
+        <div class="bubble-num neu" id="num-dollar">—</div>
+      </div>
+      <span class="badge neu" id="badge-dollar">—</span>
+    </div>
+    <div class="bubble-desc" id="desc-dollar">پس از وارد کردن قیمت‌ها محاسبه می‌شود</div>
+  </div>
+
+  <div class="sec-title">جزئیات محاسبه سکه</div>
+  <div class="card">
+    <div class="result-row"><span class="result-lbl">قیمت هر گرم طلا</span><span class="result-val" id="r-gram">—</span></div>
+    <div class="result-row"><span class="result-lbl">ارزش ذاتی سکه</span><span class="result-val" id="r-intrinsic">—</span></div>
+    <div class="result-row"><span class="result-lbl">قیمت تمام‌شده واقعی</span><span class="result-val" id="r-real">—</span></div>
+  </div>
+
+  <div class="hint">قیمت‌ها را از tgju.org یا طلایاب بگیرید</div>
+</main>
+
+<script>
+function n(id){ return parseFloat(document.getElementById(id).value)||0; }
+function fmt(v){ return Math.round(v).toLocaleString('fa-IR'); }
+
+function setCard(id, numId, badgeId, descId, bubble, pct, posDesc, negDesc) {
+  const type = bubble > 0 ? 'pos' : bubble < 0 ? 'neg' : 'neu';
+  document.getElementById(id).className = 'bubble ' + type;
+  const numEl = document.getElementById(numId);
+  numEl.className = 'bubble-num ' + type;
+  numEl.textContent = (bubble > 0 ? '+' : '') + fmt(bubble) + ' تومان';
+  const badgeEl = document.getElementById(badgeId);
+  badgeEl.className = 'badge ' + type;
+  badgeEl.textContent = (bubble > 0 ? '▲ ' : '▼ ') + Math.abs(pct).toFixed(1) + '%';
+  document.getElementById(descId).textContent = bubble > 0 ? posDesc : negDesc;
+}
+
+function calc(){
+  const ons = n('ons'), dollar = n('dollar'), nima = n('nima');
+  const sekke = n('sekke'), ojrat = n('ojrat'), tax = n('tax');
+
+  const gramPrice = (ons / 31.1035) * dollar;
+  const intrinsic = gramPrice * 8.133 * 0.9;
+  const realCost = intrinsic + ojrat + tax;
+
+  document.getElementById('r-gram').textContent = fmt(gramPrice) + ' تومان';
+  document.getElementById('r-intrinsic').textContent = fmt(intrinsic) + ' تومان';
+  document.getElementById('r-real').textContent = fmt(realCost) + ' تومان';
+
+  if(sekke && realCost){
+    const b = sekke - realCost;
+    const p = (b / realCost) * 100;
+    setCard('card-sekke','num-sekke','badge-sekke','desc-sekke', b, p,
+      `سکه ${Math.abs(p).toFixed(1)}٪ بالاتر از ارزش واقعی — حباب مثبت`,
+      `سکه ${Math.abs(p).toFixed(1)}٪ پایین‌تر از ارزش ذاتی — احتمال فرصت`
+    );
+  }
+
+  if(dollar && nima){
+    const b = dollar - nima;
+    const p = (b / nima) * 100;
+    setCard('card-dollar','num-dollar','badge-dollar','desc-dollar', b, p,
+      `دلار آزاد ${Math.abs(p).toFixed(1)}٪ بالاتر از نیما (${fmt(nima)} تومان)`,
+      `دلار آزاد پایین‌تر از نرخ نیما است`
+    );
+  }
+}
+
+calc();
+</script>
+</body>
+</html>
