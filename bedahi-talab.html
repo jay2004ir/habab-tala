@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر بدهی و طلب</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Tahoma, sans-serif;
+  background: #F0F4FF;
+  color: #1a1a2e;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+header {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  padding: 20px 16px 16px;
+  text-align: center;
+}
+header h1 { font-size: 1.2rem; color: #E2C97E; font-weight: bold; }
+header p { font-size: 0.75rem; color: #8899BB; margin-top: 4px; }
+
+.summary {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.sum-card {
+  flex: 1;
+  border-radius: 14px;
+  padding: 13px 12px;
+  text-align: center;
+}
+.sum-card.talab { background: #E8F5E9; border: 1.5px solid #A5D6A7; }
+.sum-card.bedahi { background: #FFEBEE; border: 1.5px solid #FFCDD2; }
+.sum-card .lbl { font-size: 0.7rem; color: #666; margin-bottom: 4px; }
+.sum-card .val { font-size: 1rem; font-weight: 700; direction: ltr; }
+.sum-card.talab .val { color: #2E7D32; }
+.sum-card.bedahi .val { color: #C62828; }
+
+.tabs {
+  display: flex;
+  max-width: 460px;
+  margin: 0 auto 0;
+  padding: 0 14px;
+  gap: 8px;
+}
+.tab {
+  flex: 1;
+  padding: 9px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab.talab { background: #C8E6C9; color: #1B5E20; }
+.tab.talab.active { background: #2E7D32; color: #fff; }
+.tab.bedahi { background: #FFCDD2; color: #7F0000; }
+.tab.bedahi.active { background: #C62828; color: #fff; }
+.tab.all { background: #E3E8FF; color: #1a1a2e; }
+.tab.all.active { background: #3949AB; color: #fff; }
+
+main { padding: 12px 14px; max-width: 460px; margin: 0 auto; }
+
+.add-form {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #D0D8F0;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+.add-form h3 { font-size: 0.85rem; color: #555; margin-bottom: 12px; }
+
+.form-row { margin-bottom: 10px; }
+.form-row label { font-size: 0.75rem; color: #777; display: block; margin-bottom: 4px; }
+.form-row input, .form-row textarea, .form-row select {
+  width: 100%;
+  border: 1.5px solid #D0D8F0;
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  background: #F8F9FF;
+  color: #1a1a2e;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+  border-color: #3949AB;
+}
+.form-row textarea { height: 60px; resize: none; }
+
+.type-btns { display: flex; gap: 8px; }
+.type-btn {
+  flex: 1;
+  padding: 9px;
+  border: 2px solid #ddd;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.2s;
+}
+.type-btn.talab { border-color: #A5D6A7; color: #2E7D32; }
+.type-btn.talab.selected { background: #2E7D32; color: #fff; border-color: #2E7D32; }
+.type-btn.bedahi { border-color: #FFCDD2; color: #C62828; }
+.type-btn.bedahi.selected { background: #C62828; color: #fff; border-color: #C62828; }
+
+.submit-btn {
+  width: 100%;
+  padding: 11px;
+  background: #3949AB;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.list-title { font-size: 0.75rem; color: #777; font-weight: 600; }
+.clear-btn {
+  font-size: 0.7rem;
+  color: #999;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.empty {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.82rem;
+  padding: 30px 0;
+}
+
+.item {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #E0E6FF;
+  padding: 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  position: relative;
+}
+.item.talab { border-right: 4px solid #2E7D32; }
+.item.bedahi { border-right: 4px solid #C62828; }
+
+.item-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.item-name { font-size: 0.92rem; font-weight: 700; }
+.item-amount { font-size: 1rem; font-weight: 700; direction: ltr; }
+.item.talab .item-amount { color: #2E7D32; }
+.item.bedahi .item-amount { color: #C62828; }
+
+.item-badge {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-top: 2px;
+  display: inline-block;
+}
+.item.talab .item-badge { background: #E8F5E9; color: #2E7D32; }
+.item.bedahi .item-badge { background: #FFEBEE; color: #C62828; }
+
+.item-meta { font-size: 0.72rem; color: #999; margin-top: 6px; }
+.item-desc { font-size: 0.78rem; color: #555; margin-top: 5px; }
+
+.item-actions { display: flex; gap: 8px; margin-top: 10px; }
+.action-btn {
+  font-size: 0.72rem;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+.btn-paid { background: #E8F5E9; color: #2E7D32; }
+.btn-delete { background: #FFEBEE; color: #C62828; }
+
+.paid-badge {
+  font-size: 0.68rem;
+  background: #E0E0E0;
+  color: #777;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 6px;
+  display: inline-block;
+}
+.item.paid { opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📒 دفتر بدهی و طلب</h1>
+  <p>ثبت و پیگیری حساب دوستان و خانواده</p>
+</header>
+
+<div class="summary">
+  <div class="sum-card talab">
+    <div class="lbl">💚 جمع طلب</div>
+    <div class="val" id="sum-talab">۰ تومان</div>
+  </div>
+  <div class="sum-card bedahi">
+    <div class="lbl">❤️ جمع بدهی</div>
+    <div class="val" id="sum-bedahi">۰ تومان</div>
+  </div>
+</div>
+
+<div style="max-width:460px;margin:10px auto 0;padding:0 14px;">
+  <div class="tabs">
+    <button class="tab all active" onclick="setFilter('all')">همه</button>
+    <button class="tab talab" onclick="setFilter('talab')">طلب دارم</button>
+    <button class="tab bedahi" onclick="setFilter('bedahi')">بدهکارم</button>
+  </div>
+</div>
+
+<main>
+  <div class="add-form">
+    <h3>➕ ثبت حساب جدید</h3>
+    <div class="form-row">
+      <label>نوع</label>
+      <div class="type-btns">
+        <button class="type-btn talab selected" id="btn-talab" onclick="selectType('talab')">💚 طلب دارم</button>
+        <button class="type-btn bedahi" id="btn-bedahi" onclick="selectType('bedahi')">❤️ بدهکارم</button>
+      </div>
+    </div>
+    <div class="form-row">
+      <label>نام</label>
+      <input type="text" id="inp-name" placeholder="مثلاً: علی، مامان، رضا...">
+    </div>
+    <div class="form-row">
+      <label>مبلغ (تومان)</label>
+      <input type="number" id="inp-amount" placeholder="مثلاً: 500000">
+    </div>
+    <div class="form-row">
+      <label>تاریخ</label>
+      <input type="text" id="inp-date" placeholder="مثلاً: ۱۴۰۳/۱۰/۵">
+    </div>
+    <div class="form-row">
+      <label>توضیحات (اختیاری)</label>
+      <textarea id="inp-desc" placeholder="مثلاً: قرض برای خرید موبایل..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="addItem()">ثبت کن</button>
+  </div>
+
+  <div class="list-header">
+    <span class="list-title" id="list-title">همه حساب‌ها</span>
+    <button class="clear-btn" onclick="clearPaid()">پاک کردن تسویه‌شده‌ها</button>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<script>
+let items = JSON.parse(localStorage.getItem('bedahi_talab') || '[]');
+let selectedType = 'talab';
+let currentFilter = 'all';
+
+function selectType(t) {
+  selectedType = t;
+  document.getElementById('btn-talab').className = 'type-btn talab' + (t==='talab'?' selected':'');
+  document.getElementById('btn-bedahi').className = 'type-btn bedahi' + (t==='bedahi'?' selected':'');
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const titles = {all:'همه حساب‌ها', talab:'طلب‌های من', bedahi:'بدهی‌های من'};
+  document.getElementById('list-title').textContent = titles[f];
+  render();
+}
+
+function fmt(n) { return Math.round(n).toLocaleString('fa-IR'); }
+
+function addItem() {
+  const name = document.getElementById('inp-name').value.trim();
+  const amount = parseFloat(document.getElementById('inp-amount').value);
+  const date = document.getElementById('inp-date').value.trim();
+  const desc = document.getElementById('inp-desc').value.trim();
+
+  if (!name) { alert('نام رو وارد کن'); return; }
+  if (!amount || amount <= 0) { alert('مبلغ رو وارد کن'); return; }
+
+  items.unshift({ id: Date.now(), type: selectedType, name, amount, date: date || '—', desc, paid: false });
+  save();
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-amount').value = '';
+  document.getElementById('inp-date').value = '';
+  document.getElementById('inp-desc').value = '';
+  render();
+}
+
+function togglePaid(id) {
+  const item = items.find(i => i.id === id);
+  if (item) { item.paid = !item.paid; save(); render(); }
+}
+
+function deleteItem(id) {
+  if (confirm('حذف شود؟')) {
+    items = items.filter(i => i.id !== id);
+    save(); render();
+  }
+}
+
+function clearPaid() {
+  if (confirm('همه تسویه‌شده‌ها حذف شوند؟')) {
+    items = items.filter(i => !i.paid);
+    save(); render();
+  }
+}
+
+function save() { localStorage.setItem('bedahi_talab', JSON.stringify(items)); }
+
+function render() {
+  const filtered = currentFilter === 'all' ? items : items.filter(i => i.type === currentFilter);
+  const list = document.getElementById('list');
+
+  // Summary
+  const talabSum = items.filter(i => i.type==='talab' && !i.paid).reduce((s,i)=>s+i.amount,0);
+  const bedahiSum = items.filter(i => i.type==='bedahi' && !i.paid).reduce((s,i)=>s+i.amount,0);
+  document.getElementById('sum-talab').textContent = fmt(talabSum) + ' تومان';
+  document.getElementById('sum-bedahi').textContent = fmt(bedahiSum) + ' تومان';
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty">هنوز حسابی ثبت نشده</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(item => `
+    <div class="item ${item.type} ${item.paid?'paid':''}">
+      <div class="item-top">
+        <div>
+          <div class="item-name">${item.name}</div>
+          <span class="item-badge">${item.type==='talab'?'طلبکارم':'بدهکارم'}</span>
+        </div>
+        <div style="text-align:left">
+          <div class="item-amount">${fmt(item.amount)} تومان</div>
+        </div>
+      </div>
+      <div class="item-meta">📅 ${item.date}</div>
+      ${item.desc ? `<div class="item-desc">📝 ${item.desc}</div>` : ''}
+      ${item.paid ? '<span class="paid-badge">✅ تسویه شده</span>' : ''}
+      <div class="item-actions">
+        <button class="action-btn btn-paid" onclick="togglePaid(${item.id})">${item.paid?'↩️ برگشت':'✅ تسویه'}</button>
+        <button class="action-btn btn-delete" onclick="deleteItem(${item.id})">🗑️ حذف</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+render();
+</script>
+</body>
+</html>
